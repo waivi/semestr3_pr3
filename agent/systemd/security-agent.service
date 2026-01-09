@@ -1,0 +1,81 @@
+[Unit]
+\
+Description=Security Log Collection Agent
+\
+After=network.target auditd.service
+\
+Wants=auditd.service
+\
+Requires=auditd.service
+\
+
+\
+[Service]
+\
+Type=simple
+\
+User=security_agent
+\
+Group=security_agent
+\
+RuntimeDirectory=security_agent
+\
+StateDirectory=security_agent
+\
+LogsDirectory=security_agent
+\
+
+\
+ExecStart=/usr/local/bin/security_agent /etc/security_agent/agent_config.json
+\
+ExecReload=/bin/kill -HUP $MAINPID
+\
+Restart=always
+\
+RestartSec=10
+\
+
+\
+# Security
+\
+NoNewPrivileges=true
+\
+PrivateTmp=true
+\
+PrivateDevices=true
+\
+ProtectSystem=strict
+\
+ProtectHome=true
+\
+ProtectControlGroups=true
+\
+ProtectKernelModules=true
+\
+ProtectKernelTunables=true
+\
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+\
+RestrictNamespaces=true
+\
+RestrictRealtime=true
+\
+SystemCallArchitectures=native
+\
+MemoryDenyWriteExecute=true
+\
+LockPersonality=true
+\
+
+\
+# Resource limits
+\
+LimitNOFILE=65536
+\
+LimitNPROC=512
+\
+
+\
+[Install]
+\
+WantedBy=multi-user.target

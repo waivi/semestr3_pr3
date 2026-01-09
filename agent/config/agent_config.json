@@ -1,0 +1,12 @@
+{
+    "server": {
+        "host": "localhost",
+        "port": 8080
+    },
+    "logging": {
+        "agent_id": "agent-ubuntu-01",
+        "sources": ["auditd", "syslog", "auth", "bash_history"],
+        "send_interval": 30,
+        "batch_size": 50
+    }
+}
